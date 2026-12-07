@@ -1,11 +1,9 @@
-import re
-
-from fastapi import FastaAPI, HTTPException
+from fastapi import FastAPI, HTTPException
 
 from .db import conectar
 from .schemas import Lote, LoteNuevo
 
-app= FastaAPI (tittle="API de lotes")
+app= FastAPI (title="API de lotes")
 
 @app.get("/api/lotes", response_model=list[Lote])
 
@@ -13,7 +11,7 @@ def listar_lotes():
     with conectar() as conexion, conexion.cursor() as cursor:
         cursor.execute("SELECT id, titulo FROM tareas ORDER BY id")
         return cursor.fetchall()
-
+    
 
 @app.post("/api/lotes", response_model=Lote, status_code=201)
 
@@ -25,7 +23,7 @@ def crear_lote(datos: LoteNuevo):
 
     with conectar() as conexion, conexion.cursor() as cursor:
         cursor.execute("INSERT INTO lotes (nombre_cultivo) VALUES (%s)", (nombre_cultivo,))
-        lote = Lote(id=cursor.lastrowid, nombre_cultivo=nombre_cultivo),conexion.commit()
+        lote = Lote(id=cursor.lastrowid, titulo=nombre_cultivo),conexion.commit()
         return lote
 
 @app.delete("/api/lotes/{lote_id}")
@@ -40,5 +38,5 @@ def eliminar_lote(lote_id:int):
         conexion.commit()
         return {"mensaje":"Lote eliminado"}
 
-
+                                                                       
 

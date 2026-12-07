@@ -11,8 +11,8 @@ CREATE TABLE lotes (
 
 /*Creacion del usuario*/
 
-CREATE USER 'gestor_lotes'@'127.0.0.1' IDENTIFIED BY 'laclavecita';
-GRANT SELECT, INSERT ON  'sistema_lotes.lotes' TO 'gestor_lotes'@'127.0.0.1';
+CREATE USER 'gestor_app'@'127.0.0.1' IDENTIFIED BY 'laclavecita';
+GRANT SELECT, INSERT ON  'sistema_lotes.lotes' TO 'gestor_app'@'127.0.0.1';
 
 
 
