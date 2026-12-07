@@ -9,21 +9,21 @@ app= FastAPI (title="API de lotes")
 
 def listar_lotes():
     with conectar() as conexion, conexion.cursor() as cursor:
-        cursor.execute("SELECT id, titulo FROM tareas ORDER BY id")
+        cursor.execute("SELECT id, cultivo, area, descripcion, cantidad_semillas FROM lotes ORDER BY id")
         return cursor.fetchall()
     
 
 @app.post("/api/lotes", response_model=Lote, status_code=201)
 
 def crear_lote(datos: LoteNuevo):
-    nombre_cultivo = datos.titulo.strip()
+    cultivo = datos.cultivo.strip()
 
-    if not nombre_cultivo:
+    if not cultivo:
         raise HTTPException(422, "Escribe un nombre valido")
-
+    
     with conectar() as conexion, conexion.cursor() as cursor:
-        cursor.execute("INSERT INTO lotes (nombre_cultivo) VALUES (%s)", (nombre_cultivo,))
-        lote = Lote(id=cursor.lastrowid, titulo=nombre_cultivo),conexion.commit()
+        cursor.execute("INSERT INTO lotes (cultivo) VALUES (%s)", (cultivo,))
+        lote = Lote(id = cursor.lastrowid, cultivo = cultivo), conexion.commit()
         return lote
 
 @app.delete("/api/lotes/{lote_id}")

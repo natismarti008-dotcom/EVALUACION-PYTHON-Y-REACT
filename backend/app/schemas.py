@@ -1,7 +1,14 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 class LoteNuevo (BaseModel):
-    titulo:str = Field(min_length=1, max_length=80)
+    cultivo:str 
+    area: float
+    descripcion:str
+    cantidad_semillas:int
 
 class Lote(LoteNuevo):
         id: int 
+        cultivo:str
+        area:float
+        descripcion:str
+        cantidad_semillas:int
