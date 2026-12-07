@@ -1,3 +1,5 @@
+import re
+
 from fastapi import FastaAPI, HTTPException
 
 from .db import conectar
@@ -13,7 +15,7 @@ def listar_lotes():
         return cursor.fetchall()
 
 
-@app.post("/api/lotes" response_model=Lotes status_code=201)
+@app.post("/api/lotes", response_model=Lote, status_code=201)
 
 def crear_lote(datos: LoteNuevo):
     nombre_cultivo = datos.titulo.strip()
@@ -22,9 +24,21 @@ def crear_lote(datos: LoteNuevo):
         raise HTTPException(422, "Escribe un nombre valido")
 
     with conectar() as conexion, conexion.cursor() as cursor:
-        cursor.execute("INSERT INTO lotes ()")
+        cursor.execute("INSERT INTO lotes (nombre_cultivo) VALUES (%s)", (nombre_cultivo,))
+        lote = Lote(id=cursor.lastrowid, nombre_cultivo=nombre_cultivo),conexion.commit()
+        return lote
 
+@app.delete("/api/lotes/{lote_id}")
 
+def eliminar_lote(lote_id:int):
+
+    with conectar() as conexion, conexion.cursor() as cursor:
+        cursor.execute("DELETE FROM lotes WHERE id=%s",(lote_id,))
+
+        if cursor.rowcount == 0:
+            raise HTTPException(404, "No existe ese lote")
+        conexion.commit()
+        return {"mensaje":"Lote eliminado"}
 
 
 
